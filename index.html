@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universo - Astronomía</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #05051c, #101b42, #27104b);
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+    background: #080820;
+}
+
+header h1 {
+    color: #55eaff;
+    font-size: 38px;
+}
+
+header p {
+    color: #ddd;
+}
+
+.busqueda {
+    text-align: center;
+    padding: 25px;
+}
+
+.busqueda input {
+    width: 85%;
+    max-width: 450px;
+    padding: 13px;
+    border-radius: 25px;
+    border: 2px solid #55eaff;
+    font-size: 16px;
+}
+
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    padding: 20px;
+}
+
+.planeta {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid #55eaff;
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 12px #172d72;
+}
+
+.planeta img {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+}
+
+.planeta h2 {
+    color: #55eaff;
+}
+
+.planeta p {
+    line-height: 1.5;
+}
+
+.qr {
+    width: 110px !important;
+    height: 110px !important;
+    background: white;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+button {
+    background: #55eaff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: white;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080820;
+    color: #55eaff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚀 UNIVERSO ASTRONÓMICO</h1>
+    <p>Explora los misterios del sistema solar</p>
+    <p>🌎 Descubre los planetas y conoce el espacio 🌌</p>
+</header>
+
+<div class="busqueda">
+    <input type="text" id="buscar"
+    placeholder="🔎 Buscar un planeta..."
+    onkeyup="buscarPlaneta()">
+</div>
+
+<div class="contenedor" id="planetas">
+
+</div>
+
+<footer>
+    <h3>🌌 EXPLORANDO EL UNIVERSO 🌌</h3>
+    <p>Proyecto escolar de Astronomía</p>
+    <p>El universo es infinito en conocimiento.</p>
+</footer>
+
+<script>
+
+const planetas = [
+{
+nombre:"Mercurio",
+imagen:"https://images-assets.nasa.gov/image/PIA16853/PIA16853~orig.jpg",
+info:"Es el planeta más cercano al Sol. Es pequeño y tiene una superficie rocosa llena de cráteres.",
+dato:"Es el planeta más pequeño del sistema solar.",
+url:"https://science.nasa.gov/mercury/"
+},
+{
+nombre:"Venus",
+imagen:"https://images-assets.nasa.gov/image/PIA00271/PIA00271~orig.jpg",
+info:"Es el segundo planeta desde el Sol. Tiene una atmósfera muy densa y temperaturas extremadamente altas.",
+dato:"Es el planeta más caliente del sistema solar.",
+url:"https://science.nasa.gov/venus/"
+},
+{
+nombre:"Tierra",
+imagen:"https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg",
+info:"Es nuestro hogar. Tiene agua líquida, una atmósfera adecuada y es el único planeta conocido con vida.",
+dato:"Aproximadamente el 71% de su superficie está cubierta de agua.",
+url:"https://science.nasa.gov/earth/"
+},
+{
+nombre:"Marte",
+imagen:"https://images-assets.nasa.gov/image/PIA04591/PIA04591~orig.jpg",
+info:"Es conocido como el planeta rojo debido al óxido de hierro de su superficie.",
+dato:"Tiene el volcán más grande conocido del sistema solar: Olympus Mons.",
+url:"https://science.nasa.gov/mars/"
+},
+{
+nombre:"Júpiter",
+imagen:"https://images-assets.nasa.gov/image/PIA02873/PIA02873~orig.jpg",
+info:"Es el planeta más grande del sistema solar. Es un gigante gaseoso con enormes tormentas.",
+dato:"Tiene una gran tormenta llamada Gran Mancha Roja.",
+url:"https://science.nasa.gov/jupiter/"
+},
+{
+nombre:"Saturno",
+imagen:"https://images-assets.nasa.gov/image/PIA01364/PIA01364~orig.jpg",
+info:"Es famoso por sus impresionantes anillos formados principalmente por hielo y fragmentos rocosos.",
+dato:"Es el segundo planeta más grande del sistema solar.",
+url:"https://science.nasa.gov/saturn/"
+},
+{
+nombre:"Urano",
+imagen:"https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg",
+info:"Es un gigante helado de color azul verdoso. Gira de lado debido a la inclinación de su eje.",
+dato:"Su eje está inclinado aproximadamente 98 grados.",
+url:"https://science.nasa.gov/uranus/"
+},
+{
+nombre:"Neptuno",
+imagen:"https://images-assets.nasa.gov/image/PIA01492/PIA01492~orig.jpg",
+info:"Es el planeta más lejano del Sol. Tiene un intenso color azul y fuertes vientos.",
+dato:"Es conocido por sus vientos extremadamente rápidos.",
+url:"https://science.nasa.gov/neptune/"
+}
+];
+
+function mostrarPlanetas(lista) {
+    const contenedor = document.getElementById("planetas");
+    contenedor.innerHTML = "";
+
+    lista.forEach(p => {
+        const qr = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + encodeURIComponent(p.url);
+
+        contenedor.innerHTML += `
+        <div class="planeta">
+            <h2>${p.nombre}</h2>
+            <img src="${p.imagen}" alt="${p.nombre}">
+            <p>${p.info}</p>
+            <p><b>🌟 Dato curioso:</b> ${p.dato}</p>
+            <h3>📱 Escanea el código QR</h3>
+            <img class="qr" src="${qr}" alt="QR de ${p.nombre}">
+            <p>
+                <a href="${p.url}" target="_blank">
+                    <button>Más información</button>
+                </a>
+            </p>
+        </div>
+        `;
+    });
+}
+
+function buscarPlaneta() {
+    const texto = document.getElementById("buscar").value.toLowerCase();
+
+    const resultado = planetas.filter(p =>
+        p.nombre.toLowerCase().includes(texto)
+    );
+
+    mostrarPlanetas(resultado);
+}
+
+mostrarPlanetas(planetas);
+
+</script>
+
+</body>
+</html>
